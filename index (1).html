@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>SMR Bau GmbH Zeitz – Prototyp</title>
+<meta name="claude:search" content="Klickbarer Redesign-Prototyp der Startseite einer Baufirma aus Zeitz (Sachsen-Anhalt). Zeigt Leistungen mit Filter, Referenzen, Firmenprofil und Kontaktformular. Heller Betonton, Graphit und Signalgelb, mit einem Querschnitt der Weißen Wanne im Hero.">
+<meta name="description" content="SMR Bau GmbH Zeitz: Hoch-, Tief- und Ingenieurbau, Weiße Wanne, Sanierung und Ausbau in Sachsen-Anhalt, Halle und Leipzig.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"SMR Bau GmbH Zeitz","url":"https://www.smr-zeitz.com/","telephone":"+49 3441 219999","email":"kontakt@smr-zeitz.de","address":{"@type":"PostalAddress","streetAddress":"Auestraße 7-9","postalCode":"06712","addressLocality":"Zeitz","addressRegion":"Sachsen-Anhalt","addressCountry":"DE"},"areaServed":["Zeitz","Halle (Saale)","Leipzig","Sachsen-Anhalt"],"description":"Mittelständisches Bauunternehmen für Hoch-, Tief- und Ingenieurbau mit Schwerpunkt Industriebau und Weiße Wanne (10 Jahre Garantie auf die Ausführung).","knowsAbout":["Betonbau","Stahlbetonbau","Weiße Wanne","Abdichtungsarbeiten","Wärmedämmverbundsysteme","Betonsanierung","Epoxidharzbeschichtungen"]}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4F3EF;--bg2:#E6E4DE;--ink:#1E2328;--mute:#5A6168;--line:#C9C6BE;--dark:#1E2328;--ondark:#F4F3EF;--yellow:#F2B705;--water:#4C7A93;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181C20;--bg2:#222830;--ink:#EEEDE8;--mute:#A3A9AE;--line:#3A424A;--dark:#0F1215;--ondark:#EEEDE8}}
+:root[data-theme="dark"]{--bg:#181C20;--bg2:#222830;--ink:#EEEDE8;--mute:#A3A9AE;--line:#3A424A;--dark:#0F1215;--ondark:#EEEDE8}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1;margin:0;letter-spacing:.005em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font:700 30px/1 "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:14px;height:30px;background:var(--yellow)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--yellow)}
+.btn{display:inline-block;background:var(--yellow);color:#1E2328;font:600 17px/1 "IBM Plex Sans",sans-serif;padding:16px 26px;border:0;border-radius:2px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffc928}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.ghost:hover{background:rgba(127,127,127,.15)}
+.burger{display:none;background:none;border:2px solid var(--ink);color:var(--ink);padding:8px 12px;font:600 15px "IBM Plex Sans";cursor:pointer;border-radius:2px}
+/* hero */
+.hero{background:var(--dark);color:var(--ondark);padding:72px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(52px,7.4vw,104px);font-weight:700;margin-bottom:24px}
+.hero p{max-width:30em;color:#C9CCCE;margin:0 0 32px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;padding-bottom:64px}
+.diagram{width:100%;display:block;align-self:end}
+.diagram .tip{font:500 13px "IBM Plex Sans"}
+.diagram{border:1px solid #3A424A;user-select:none;-webkit-user-select:none}
+.diagram text{pointer-events:none}
+.diagram .hit{cursor:pointer;outline:none}
+.diagram .hl{fill:transparent;stroke:none;pointer-events:all}
+.diagram .hit:hover .hl,.diagram .hit.act .hl,.diagram .hit:focus-visible .hl{stroke:#F2B705;stroke-width:2.5;stroke-dasharray:7 4;fill:rgba(242,183,5,.12)}
+.wave{animation:drift 7s linear infinite}
+.arrL{animation:pushR 2.6s ease-in-out infinite}
+.arrU{animation:pushU 2.6s ease-in-out infinite}
+@keyframes drift{to{transform:translateX(70px)}}
+@keyframes pushR{50%{transform:translateX(7px)}}
+@keyframes pushU{50%{transform:translateY(-7px)}}
+.note{min-height:3.2em;font-size:15px;color:#C9CCCE;padding:12px 0 24px;border-top:1px solid #3A424A;margin-top:0}
+/* facts */
+.facts{background:var(--yellow);color:#1E2328}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fact{padding:26px 22px;border-left:2px solid #1E2328}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font:700 44px/1 "Barlow Condensed";margin-bottom:6px}
+.fact span{font-size:15px;line-height:1.35;display:block}
+section{padding:96px 0}
+h2{font-size:clamp(38px,5vw,60px);margin-bottom:14px}
+.lead{max-width:36em;color:var(--mute);margin:0 0 40px}
+/* services */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tab{background:transparent;border:1.5px solid var(--ink);color:var(--ink);padding:10px 18px;font:500 16px "IBM Plex Sans";cursor:pointer;border-radius:2px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc li{background:var(--bg);padding:26px 24px;list-style:none;display:flex;gap:16px;align-items:flex-start;transition:background .2s}
+.svc li:hover{background:var(--bg2)}
+.svc li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;background:var(--yellow)}
+.svc li[hidden]{display:none}
+.svc strong{display:block;font:600 24px/1.1 "Barlow Condensed";margin-bottom:4px}
+.svc span{font-size:15px;color:var(--mute);line-height:1.45;display:block}
+ul.svc{margin:0;padding:0}
+/* wanne */
+.wanne{background:var(--bg2)}
+.wanne .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.big{font:700 clamp(120px,18vw,220px)/.85 "Barlow Condensed";color:var(--ink)}
+.big small{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Barlow Condensed";margin-top:10px}
+.wanne ul{padding:0;margin:20px 0 28px;list-style:none}
+.wanne li{padding:10px 0;border-top:1px solid var(--line)}
+/* refs */
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit;display:block;width:100%}
+.card .ph{aspect-ratio:10/7;position:relative;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--line);font-size:0}
+.card .ph svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .5s}
+.card:hover .ph svg{transform:scale(1.04)}
+.card .ph em{position:absolute;left:12px;bottom:10px;font:500 12px "IBM Plex Sans";font-style:normal;background:#1E2328;color:#F4F3EF;padding:3px 8px;border-radius:2px;opacity:.85}
+.card .tx{padding:18px 20px 20px}
+.card h3{font-size:30px;margin-bottom:6px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.card:hover{border-color:var(--ink)}
+.card[aria-expanded="true"]{border-color:var(--yellow);box-shadow:inset 0 0 0 2px var(--yellow)}
+.more{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.card[aria-expanded="true"] .more{display:block}
+.clients{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 44px;font:600 28px "Barlow Condensed";color:var(--mute)}
+.calc{grid-column:1/-1;margin-top:24px;border:1.5px solid var(--ink);background:var(--bg);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.calc h3{font-size:34px;margin-bottom:8px}
+.calc p{margin:0 0 18px;color:var(--mute);font-size:15px}
+.calc input{padding:0;border:0;accent-color:var(--ink);height:28px;background:transparent}
+.calc .sc{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.out div{border-left:4px solid var(--yellow);padding-left:14px}
+.out b{display:block;font:700 54px/1 "Barlow Condensed"}
+.out span{font-size:14px;color:var(--mute)}
+.bar{grid-column:1/-1;height:12px;background:var(--bg2);position:relative;margin-top:4px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--water);width:40%;transition:width .25s}
+.fine{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0!important}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.where{position:relative;background:#14110A;color:#F4F3EF;padding:0;overflow:hidden}
+.where .scene{position:absolute;inset:0}.where .scene svg{width:100%;height:100%;display:block}
+.whin{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:80px;padding-bottom:80px}
+.where h2{margin-bottom:18px}.addr{font-size:19px;line-height:1.55;margin:0 0 22px}
+.cap{max-width:30em;margin:0 0 20px;color:#E4DFC8;min-height:5em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:rgba(10,8,3,.55);color:#F4F3EF;border:1.5px solid #D9C26A;padding:10px 16px;font:500 15px "IBM Plex Sans";cursor:pointer;border-radius:2px}
+.chip:hover{background:rgba(242,183,5,.18)}.chip[aria-pressed="true"]{background:var(--yellow);color:#1E2328;border-color:var(--yellow)}
+.fine2{font-size:13px;color:#BDB596;margin:18px 0 0}
+.map{width:100%;max-height:480px;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.map text{font:500 11px "IBM Plex Sans";fill:#1E2328;pointer-events:none}.map .reg{font:600 13px "Barlow Condensed";letter-spacing:.04em;fill:#5A6168}
+.map .zt{font:700 14px "Barlow Condensed";fill:#1E2328}
+.map .dot{fill:#F4F3EF;stroke:#1E2328;stroke-width:2}
+.map .city{cursor:pointer;outline:none}.map .city:hover .dot,.map .city:focus-visible .dot,.map .city.act .dot{fill:#F2B705}
+.map .city:focus-visible .dot{stroke-width:3.5}
+.map .ln{stroke:#1E2328;stroke-width:1.6;stroke-dasharray:4 3;opacity:0;transition:opacity .2s}.map .ln.on{opacity:1}
+.map .ring{fill:#F2B705;opacity:.6;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+@keyframes ring{to{transform:scale(3.4);opacity:0}}
+@media (max-width:900px){.whin{grid-template-columns:1fr;padding-top:56px;padding-bottom:48px}.map{max-height:380px}.cap{min-height:0}}
+@media (prefers-reduced-motion:reduce){.map .ring{animation:none}}
+.bau{height:440vh;position:relative;background:var(--bg2);padding:0}
+.bau .st{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));height:calc(100vh - 76px - env(safe-area-inset-top,0px));display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.bsvg{width:100%;max-height:78vh;display:block;border:1px solid var(--line);background:var(--bg)}
+.bsvg .pit{fill:var(--bg)}.bsvg .cc{fill:#CFCDC6;stroke:#1E2328;stroke-width:2}
+.sg{opacity:0;transition:opacity .5s,transform .7s}.sg.on{opacity:1}.sg.grow{transform:scaleY(.03);transform-origin:200px 250px}.sg.grow.on{transform:scaleY(1)}
+.steps{list-style:none;margin:26px 0 0;padding:0;border-left:2px solid var(--line)}
+.steps button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:11px 0 11px 22px;position:relative;opacity:.5;transition:opacity .3s}
+.steps button:focus-visible{outline:3px solid var(--yellow)}
+.steps b{display:block;font:600 26px/1.1 "Barlow Condensed"}.steps span{display:none;color:var(--mute);font-size:15px;margin-top:4px}
+.steps .on button{opacity:1}.steps .on span{display:block}.steps .on button::before{content:"";position:absolute;left:-2px;top:10px;bottom:10px;width:4px;background:var(--yellow)}
+.pbar{height:4px;background:var(--line);margin-top:22px}.pbar i{display:block;height:100%;background:var(--ink);width:0}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px;min-width:0}
+legend{font:600 28px/1 "Barlow Condensed";padding:0;margin-bottom:14px}
+form{gap:30px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);padding:9px 14px;font-weight:500;cursor:pointer;border-radius:2px}
+.pill input,.cons input{width:16px;height:16px;padding:0;border:0;accent-color:var(--ink);flex:none}
+.pill:has(input:checked){background:var(--ink);color:var(--bg)}
+.drop{border:2px dashed var(--ink);padding:26px;text-align:center;background:var(--bg2);transition:background .2s}
+.drop.over{background:var(--yellow);color:#1E2328}.drop p{margin:0 0 6px}.fine3{font-size:13px;color:var(--mute)}.drop.over .fine3{color:#1E2328}
+.lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.flist li{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);padding:8px 12px;font-size:15px}
+.flist li span{color:var(--mute);font-size:13px;margin-left:8px}
+.ferr{color:#B3261E;margin:0;font-size:14px}
+.cons{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.5}
+.lang{background:none;border:1.5px solid var(--ink);color:var(--ink);padding:8px 10px;font:600 13px "IBM Plex Sans";cursor:pointer;border-radius:2px;margin-left:12px}
+.mbar{display:none}
+#cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;background:var(--dark);color:var(--ondark);padding:18px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:880px;margin:0 auto;border:1px solid #3A424A;font-size:14px}
+#cc[hidden]{display:none}#cc p{margin:0;flex:1 1 320px}#cc div{display:flex;gap:10px;flex-wrap:wrap}#cc .btn{padding:12px 18px;font-size:15px}
+dialog{max-width:640px;width:calc(100% - 32px);border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:28px;max-height:80vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}dialog h3{font-size:36px;margin-bottom:14px}.draft{background:var(--yellow);color:#1E2328;padding:8px 12px;font-size:14px}
+@media (max-width:900px){
+ .bau .st{grid-template-columns:1fr;gap:10px;align-content:start;padding-top:14px}.bau h2{font-size:34px}.bau .lead{display:none}
+ .bsvg{max-height:38vh}.steps{border:0;margin-top:8px}.steps li:not(.on){display:none}.steps button{padding-left:0;opacity:1}.steps .on button::before{display:none}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+ .mbar .btn{text-align:center;padding:14px}body{padding-bottom:76px}#cc{bottom:92px}header .lang{margin-left:auto;margin-right:8px}
+}
+@media (prefers-reduced-motion:reduce){.sg{transition:none}}
+.bau .sg.grow{transform-origin:240px 170px}
+.stick{transform-origin:146px 98px;animation:dig 4.2s ease-in-out infinite alternate}
+.hook{transform-origin:300px 52px;animation:sway 3.6s ease-in-out infinite alternate}
+.arrL{animation:pushR 2.6s ease-in-out infinite}.arrR{animation:pushL 2.6s ease-in-out infinite}
+@keyframes dig{from{transform:rotate(-12deg)}to{transform:rotate(9deg)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes pushL{50%{transform:translateX(-7px)}}
+@media (prefers-reduced-motion:reduce){.stick,.hook,.arrL,.arrR,.wave{animation:none}}
+/* about */
+.about{background:var(--dark);color:var(--ondark)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about p{color:#C9CCCE;margin:0 0 18px;max-width:34em}
+.about h3{font-size:34px;margin:0 0 10px;color:var(--yellow)}
+.about .box{border:1px solid #3A424A;padding:28px;align-self:start}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.contact dl{margin:28px 0 0}
+.contact dt{font-weight:600;margin-top:18px}
+.contact dd{margin:2px 0 0;color:var(--mute)}
+.contact dd a{color:var(--ink)}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:2px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ok{display:none;border:2px solid var(--ink);padding:28px;background:var(--bg2)}
+.ok h3{font-size:34px;margin-bottom:8px}
+.sent form{display:none}.sent .ok{display:block}
+footer{background:var(--dark);color:#A3A9AE;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{margin-left:18px}
+@media (max-width:900px){
+ .hero .wrap,.wanne .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+ .refs{grid-template-columns:1fr 1fr}
+ .facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}
+ .burger{display:block}
+ nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;gap:0;padding:8px 24px 16px;border-bottom:1px solid var(--line)}
+ nav ul.open{display:flex}nav li a{display:block;padding:14px 0}
+ header .btn{display:none}
+ section{padding:64px 0}
+}
+@media (max-width:560px){.refs,.row{grid-template-columns:1fr}.fact b{font-size:36px}.hero{padding-top:48px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top"><i></i>SMR Bau</a>
+  <nav aria-label="Hauptnavigation">
+   <ul id="menu">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#bauablauf">Bauablauf</a></li>
+    <li><a href="#weisse-wanne">Weiße Wanne</a></li>
+    <li><a href="#referenzen">Referenzen</a></li>
+    <li><a href="#ueber-uns">Über uns</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+   </ul>
+  </nav>
+  <a class="btn" href="#kontakt">Anfrage senden</a>
+  <button class="lang" id="lang" aria-label="Sprache wechseln / Switch language">EN</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menü</button>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Zuverlässig. Kompetent. Termintreu.</h1>
+   <p>Hoch-, Tief- und Ingenieurbau aus Zeitz. Wir bauen für Industrie, Handel und Gewerbe in der Region Halle-Leipzig und überregional.</p>
+   <div class="cta"><a class="btn" href="#kontakt">Projekt anfragen</a><a class="btn ghost" href="#leistungen">Leistungen ansehen</a></div>
+  </div>
+  <div>
+   <svg class="diagram" viewBox="0 0 560 420" role="img" aria-label="Querschnitt einer Weißen Wanne im Grundwasser. Bauteile antippen für Erklärungen.">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B252D"/><stop offset=".65" stop-color="#4B5A64"/><stop offset="1" stop-color="#C39A72"/></linearGradient>
+<radialGradient id="sun" cx="60" cy="140" r="170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+<radialGradient id="lamp" cx="280" cy="152" r="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3C969" stop-opacity=".45"/><stop offset="1" stop-color="#F3C969" stop-opacity="0"/></radialGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9DBA" stop-opacity=".62"/><stop offset="1" stop-color="#2A5670" stop-opacity=".78"/></linearGradient>
+<pattern id="stip" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2" r=".7" fill="#1E2328" opacity=".4"/><circle cx="5" cy="5.5" r=".6" fill="#1E2328" opacity=".35"/></pattern>
+<pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1.4" fill="#000" opacity=".28"/><circle cx="7.5" cy="8" r="1.1" fill="#fff" opacity=".18"/><circle cx="8" cy="2" r=".8" fill="#000" opacity=".2"/></pattern>
+<filter id="nz" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 -.15"/></filter>
+</defs>
+<rect width="560" height="140" fill="url(#sky)"/><rect width="560" height="140" fill="url(#sun)"/>
+<g fill="#10161B" opacity=".75"><rect x="8" y="104" width="26" height="36"/><rect x="38" y="92" width="22" height="48"/><rect x="64" y="112" width="34" height="28"/><rect x="104" y="98" width="20" height="42"/><rect x="466" y="14" width="6" height="126"/><rect x="408" y="18" width="150" height="5"/><rect x="538" y="23" width="14" height="14"/><path d="M424 23v36" stroke="#10161B" stroke-width="1.5"/><rect x="420" y="59" width="8" height="8"/></g>
+<rect y="140" width="560" height="280" fill="#3B3329"/>
+<path d="M0 190Q70 182 140 192T280 190T420 194T560 188V250H0Z" fill="#54463A"/>
+<path d="M0 248Q80 256 160 248T320 252T480 246T560 250V420H0Z" fill="#7A6B52"/>
+<rect y="140" width="560" height="280" fill="url(#dots)" opacity=".7"/>
+<rect y="140" width="560" height="280" filter="url(#nz)" opacity=".5" style="mix-blend-mode:multiply"/>
+<rect x="136" y="140" width="288" height="252" fill="#7D7663"/><rect x="136" y="140" width="288" height="252" fill="url(#dots)"/>
+<rect y="140" width="560" height="4" fill="#26261F"/>
+<g class="wave"><path d="M-70 250 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 q17.5 -7 35 0 t35 0 V420 H-70Z" fill="url(#wat)"/></g>
+<path d="M0 262q40 -6 90 0t120 4M300 270q50 -6 100 0t160 -2M20 300q60 -6 110 0M420 300q50 -5 130 0" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
+<rect x="178" y="150" width="204" height="192" fill="#1C2227"/><rect x="178" y="150" width="204" height="192" fill="url(#lamp)"/>
+<path d="M178 176H382" stroke="#5A6168" stroke-width="5"/><rect x="198" y="312" width="38" height="30" fill="#3A424A"/><rect x="300" y="292" width="42" height="50" fill="#2B343B"/><circle cx="280" cy="152" r="5" fill="#F3C969"/>
+<rect x="146" y="32" width="268" height="8" fill="#2B3138"/><rect x="150" y="40" width="260" height="100" fill="#46505A"/><rect x="170" y="56" width="38" height="28" fill="#F3C969" opacity=".9"/><rect x="222" y="56" width="38" height="28" fill="#F3C969" opacity=".9"/><rect x="274" y="56" width="38" height="28" fill="#2B343B" opacity="1"/><rect x="326" y="56" width="38" height="28" fill="#F3C969" opacity=".9"/><rect x="170" y="96" width="38" height="28" fill="#F3C969" opacity=".9"/><rect x="222" y="96" width="38" height="28" fill="#2B343B" opacity="1"/><rect x="274" y="96" width="38" height="28" fill="#F3C969" opacity=".9"/><rect x="326" y="96" width="38" height="28" fill="#F3C969" opacity=".9"/>
+<path d="M150 140H178V342H382V140H410V382H150Z" fill="#CFCDC6" stroke="#1E2328" stroke-width="2"/>
+<path d="M150 140H178V342H382V140H410V382H150Z" fill="url(#stip)"/>
+<rect x="178" y="140" width="204" height="10" fill="#CFCDC6" stroke="#1E2328" stroke-width="2"/>
+<g fill="#1E2328"><circle cx="158" cy="158" r="2.3"/><circle cx="170" cy="158" r="2.3"/><circle cx="390" cy="158" r="2.3"/><circle cx="402" cy="158" r="2.3"/><circle cx="158" cy="172" r="2.3"/><circle cx="170" cy="172" r="2.3"/><circle cx="390" cy="172" r="2.3"/><circle cx="402" cy="172" r="2.3"/><circle cx="158" cy="186" r="2.3"/><circle cx="170" cy="186" r="2.3"/><circle cx="390" cy="186" r="2.3"/><circle cx="402" cy="186" r="2.3"/><circle cx="158" cy="200" r="2.3"/><circle cx="170" cy="200" r="2.3"/><circle cx="390" cy="200" r="2.3"/><circle cx="402" cy="200" r="2.3"/><circle cx="158" cy="214" r="2.3"/><circle cx="170" cy="214" r="2.3"/><circle cx="390" cy="214" r="2.3"/><circle cx="402" cy="214" r="2.3"/><circle cx="158" cy="228" r="2.3"/><circle cx="170" cy="228" r="2.3"/><circle cx="390" cy="228" r="2.3"/><circle cx="402" cy="228" r="2.3"/><circle cx="158" cy="242" r="2.3"/><circle cx="170" cy="242" r="2.3"/><circle cx="390" cy="242" r="2.3"/><circle cx="402" cy="242" r="2.3"/><circle cx="158" cy="256" r="2.3"/><circle cx="170" cy="256" r="2.3"/><circle cx="390" cy="256" r="2.3"/><circle cx="402" cy="256" r="2.3"/><circle cx="158" cy="270" r="2.3"/><circle cx="170" cy="270" r="2.3"/><circle cx="390" cy="270" r="2.3"/><circle cx="402" cy="270" r="2.3"/><circle cx="158" cy="284" r="2.3"/><circle cx="170" cy="284" r="2.3"/><circle cx="390" cy="284" r="2.3"/><circle cx="402" cy="284" r="2.3"/><circle cx="158" cy="298" r="2.3"/><circle cx="170" cy="298" r="2.3"/><circle cx="390" cy="298" r="2.3"/><circle cx="402" cy="298" r="2.3"/><circle cx="158" cy="312" r="2.3"/><circle cx="170" cy="312" r="2.3"/><circle cx="390" cy="312" r="2.3"/><circle cx="402" cy="312" r="2.3"/><circle cx="158" cy="326" r="2.3"/><circle cx="170" cy="326" r="2.3"/><circle cx="390" cy="326" r="2.3"/><circle cx="402" cy="326" r="2.3"/><circle cx="160" cy="351" r="2.3"/><circle cx="160" cy="373" r="2.3"/><circle cx="174" cy="351" r="2.3"/><circle cx="174" cy="373" r="2.3"/><circle cx="188" cy="351" r="2.3"/><circle cx="188" cy="373" r="2.3"/><circle cx="202" cy="351" r="2.3"/><circle cx="202" cy="373" r="2.3"/><circle cx="216" cy="351" r="2.3"/><circle cx="216" cy="373" r="2.3"/><circle cx="230" cy="351" r="2.3"/><circle cx="230" cy="373" r="2.3"/><circle cx="244" cy="351" r="2.3"/><circle cx="244" cy="373" r="2.3"/><circle cx="258" cy="351" r="2.3"/><circle cx="258" cy="373" r="2.3"/><circle cx="272" cy="351" r="2.3"/><circle cx="272" cy="373" r="2.3"/><circle cx="286" cy="351" r="2.3"/><circle cx="286" cy="373" r="2.3"/><circle cx="300" cy="351" r="2.3"/><circle cx="300" cy="373" r="2.3"/><circle cx="314" cy="351" r="2.3"/><circle cx="314" cy="373" r="2.3"/><circle cx="328" cy="351" r="2.3"/><circle cx="328" cy="373" r="2.3"/><circle cx="342" cy="351" r="2.3"/><circle cx="342" cy="373" r="2.3"/><circle cx="356" cy="351" r="2.3"/><circle cx="356" cy="373" r="2.3"/><circle cx="370" cy="351" r="2.3"/><circle cx="370" cy="373" r="2.3"/><circle cx="384" cy="351" r="2.3"/><circle cx="384" cy="373" r="2.3"/><circle cx="398" cy="351" r="2.3"/><circle cx="398" cy="373" r="2.3"/></g>
+<path d="M150 342H178M382 342H410" stroke="#1E2328" stroke-width="1.5" stroke-dasharray="3 3"/>
+<g fill="#F2B705" stroke="#1E2328" stroke-width="1"><rect x="160" y="324" width="8" height="36" rx="1"/><rect x="392" y="324" width="8" height="36" rx="1"/></g>
+<g class="arrL"><path d="M96 276H134" stroke="#9FD0E6" stroke-width="3"/><path d="M142 276l-10 -6v12z" fill="#9FD0E6"/><path d="M96 302H134" stroke="#9FD0E6" stroke-width="3"/><path d="M142 302l-10 -6v12z" fill="#9FD0E6"/><path d="M96 328H134" stroke="#9FD0E6" stroke-width="3"/><path d="M142 328l-10 -6v12z" fill="#9FD0E6"/></g><g class="arrU"><path d="M210 414V394" stroke="#9FD0E6" stroke-width="3"/><path d="M210 386l-6 10h12z" fill="#9FD0E6"/><path d="M280 414V394" stroke="#9FD0E6" stroke-width="3"/><path d="M280 386l-6 10h12z" fill="#9FD0E6"/><path d="M350 414V394" stroke="#9FD0E6" stroke-width="3"/><path d="M350 386l-6 10h12z" fill="#9FD0E6"/></g>
+<g class="tip" fill="#E6E4DE"><text x="16" y="240">Grundwasser</text><text x="16" y="196">WU-Beton</text><path d="M84 192H150" stroke="#E6E4DE" stroke-width="1"/><text x="424" y="372">Fugenband</text><path d="M418 368H402" stroke="#E6E4DE" stroke-width="1"/></g>
+<g class="hit" data-k="a" tabindex="0" role="button" aria-label="Bodenplatte"><rect class="hl" x="150" y="342" width="260" height="40"/></g>
+<g class="hit" data-k="b" tabindex="0" role="button" aria-label="Außenwände"><rect class="hl" x="150" y="140" width="28" height="202"/><rect class="hl" x="382" y="140" width="28" height="202"/></g>
+<g class="hit" data-k="c" tabindex="0" role="button" aria-label="Fugenband"><rect class="hl" x="154" y="320" width="20" height="44"/><rect class="hl" x="386" y="320" width="20" height="44"/></g>
+<g class="hit" data-k="d" tabindex="0" role="button" aria-label="Gebäude"><rect class="hl" x="146" y="32" width="268" height="108"/><rect class="hl" x="178" y="150" width="204" height="192"/></g>
+</svg>
+   <p class="note" id="note" aria-live="polite">Querschnitt einer Weißen Wanne. Tippen Sie auf Bauteile, um zu sehen, wie das System das Gebäude vor Grundwasser schützt.</p>
+  </div>
+ </div>
+</div>
+
+<div class="facts"><div class="wrap">
+ <div class="fact"><b>10 Jahre</b><span>Garantie auf die Ausführung der Weißen Wanne</span></div>
+ <div class="fact"><b>Halle–Leipzig</b><span>Kernregion, auch überregional tätig</span></div>
+ <div class="fact"><b>11</b><span>Leistungsbereiche aus einer Hand</span></div>
+ <div class="fact"><b>Ausbildung</b><span>fester Bestandteil des Unternehmens</span></div>
+</div></div>
+
+<section id="leistungen"><div class="wrap">
+ <h2>Leistungen</h2>
+ <p class="lead">Vom Rohbau bis zum Ausbau. Wählen Sie einen Bereich, um die Leistungen zu filtern.</p>
+ <div class="tabs" role="tablist" aria-label="Leistungsbereiche" id="tabs">
+  <button class="tab" role="tab" aria-selected="true" data-f="all">Alle</button>
+  <button class="tab" role="tab" aria-selected="false" data-f="roh">Rohbau</button>
+  <button class="tab" role="tab" aria-selected="false" data-f="tief">Tiefbau</button>
+  <button class="tab" role="tab" aria-selected="false" data-f="dicht">Abdichtung &amp; Dämmung</button>
+  <button class="tab" role="tab" aria-selected="false" data-f="san">Sanierung &amp; Böden</button>
+  <button class="tab" role="tab" aria-selected="false" data-f="aus">Ausbau</button>
+ </div>
+ <ul class="svc" id="svc">
+  <li data-g="roh"><div><strong>Beton- und Stahlbetonbau</strong><span>Inklusive Industrieböden</span></div></li>
+  <li data-g="roh"><div><strong>Mauerarbeiten</strong><span>Auch Industriesichtmauerwerk</span></div></li>
+  <li data-g="roh"><div><strong>Putz- und Estricharbeiten</strong><span>Für Neubau und Bestand</span></div></li>
+  <li data-g="tief"><div><strong>Erd- und Abbrucharbeiten</strong><span>Dazu Pflasterarbeiten</span></div></li>
+  <li data-g="tief"><div><strong>Entwässerungskanalarbeiten</strong><span>Einbau von Kläranlagen, Zisternen und Abscheidern</span></div></li>
+  <li data-g="dicht"><div><strong>Abdichtungsarbeiten</strong><span>Dazu zählt die Weiße Wanne</span></div></li>
+  <li data-g="dicht"><div><strong>Wärmedämmverbundsysteme</strong><span>Fassadendämmung aus einer Hand</span></div></li>
+  <li data-g="san"><div><strong>Betonsanierung</strong><span>Instandsetzung beschädigter Bauteile</span></div></li>
+  <li data-g="san"><div><strong>Fußbodenreparaturen</strong><span>Mit Epoxidharzmörteln</span></div></li>
+  <li data-g="san"><div><strong>Bodenbeschichtungen</strong><span>Epoxidharz und Polyurethanharz</span></div></li>
+  <li data-g="aus"><div><strong>Diverse Ausbaugewerke</strong><span>Trockenbau, Fliesen, Bodenbeläge, Tapezier- und Malerarbeiten</span></div></li>
+ </ul>
+</div></section>
+
+<section class="bau" id="bauablauf">
+<div class="wrap st">
+ <div>
+  <h2>Vom Aushub zur Übergabe</h2>
+  <p class="lead" style="margin-bottom:0">Scrollen Sie weiter und sehen Sie, wie ein Gebäude Schritt für Schritt entsteht.</p>
+  <ol class="steps" id="steps"><li><button type="button"><b>Erd- und Abbrucharbeiten</b><span>Baugrube, Abbruch, Kanal und Entwässerung.</span></button></li><li><button type="button"><b>Gründung und Weiße Wanne</b><span>Bodenplatte und Wände aus wasserundurchlässigem Beton.</span></button></li><li><button type="button"><b>Rohbau</b><span>Beton, Stahlbeton und Mauerwerk.</span></button></li><li><button type="button"><b>Gebäudehülle</b><span>Putz, Abdichtung und Wärmedämmverbundsystem.</span></button></li><li><button type="button"><b>Ausbau</b><span>Estrich, Trockenbau, Fliesen, Böden und Malerarbeiten.</span></button></li><li><button type="button"><b>Übergabe</b><span>Qualitätsprüfung und termingerechte Übergabe.</span></button></li></ol>
+  <div class="pbar" aria-hidden="true"><i id="pfill"></i></div>
+ </div>
+ <svg class="bsvg" viewBox="0 0 480 400" role="img" aria-label="Ein Gebäude entsteht vom Aushub bis zur Übergabe">
+<defs>
+<linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B252D"/><stop offset=".65" stop-color="#4B5A64"/><stop offset="1" stop-color="#C39A72"/></linearGradient>
+<radialGradient id="bsun" cx="70" cy="170" r="200" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".7"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+<radialGradient id="bglow" cx="240" cy="110" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC970" stop-opacity=".5"/><stop offset="1" stop-color="#FFC970" stop-opacity="0"/></radialGradient>
+<linearGradient id="bwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9DBA" stop-opacity=".62"/><stop offset="1" stop-color="#2A5670" stop-opacity=".78"/></linearGradient>
+<pattern id="bstip" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2" r=".7" fill="#1E2328" opacity=".4"/><circle cx="5" cy="5.5" r=".6" fill="#1E2328" opacity=".35"/></pattern>
+<pattern id="bdots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1.4" fill="#000" opacity=".28"/><circle cx="7.5" cy="8" r="1.1" fill="#fff" opacity=".18"/></pattern>
+<filter id="bnz" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 -.15"/></filter>
+</defs>
+<rect width="480" height="170" fill="url(#bsky)"/><rect width="480" height="170" fill="url(#bsun)"/>
+<g fill="#10161B" opacity=".7"><rect x="10" y="132" width="24" height="38"/><rect x="38" y="118" width="18" height="52"/><path d="M60 170v-44l12-18 12 18v44z"/><rect x="88" y="140" width="40" height="30"/><path d="M360 170v-26l16-14 16 14v26z"/><rect x="396" y="146" width="40" height="24"/><rect x="440" y="130" width="30" height="40"/></g>
+<rect y="170" width="480" height="230" fill="#3B3329"/>
+<path d="M0 214Q80 206 160 216T320 214T480 212V282H0Z" fill="#54463A"/>
+<path d="M0 280Q90 288 180 280T360 284T480 278V400H0Z" fill="#7A6B52"/>
+<rect y="170" width="480" height="230" fill="url(#bdots)" opacity=".7"/>
+<rect y="170" width="480" height="230" filter="url(#bnz)" opacity=".5" style="mix-blend-mode:multiply"/>
+<g class="sg" data-f="0" data-t="0"><path d="M120 170L146 346H334L360 170Z" fill="#2D261E"/><path d="M128 220L142 222M134 260L146 258M352 230L340 232M346 272L336 270" stroke="#54463A" stroke-width="3"/></g>
+<g class="sg" data-f="1" data-t="5"><path d="M120 170L146 346H334L360 170Z" fill="#7D7663"/><path d="M120 170L146 346H334L360 170Z" fill="url(#bdots)"/></g>
+<rect y="170" width="480" height="4" fill="#26261F"/>
+<g class="wave"><path d="M-60 300 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 q15 -6 30 0 t30 0 V420 H-60Z" fill="url(#bwat)"/></g>
+<g class="sg" data-f="0" data-t="1"><path d="M370 170q10-34 40-34t40 34z" fill="#54463A"/><path d="M370 170q10-34 40-34t40 34z" fill="url(#bdots)"/></g>
+<g class="sg" data-f="0" data-t="0"><rect x="26" y="162" width="82" height="12" rx="6" fill="#1E2328"/><g fill="#2B343B"><circle cx="38" cy="168" r="5"/><circle cx="62" cy="168" r="5"/><circle cx="86" cy="168" r="5"/><circle cx="98" cy="168" r="5"/></g><rect x="30" y="140" width="72" height="24" rx="2" fill="#F2B705" stroke="#1E2328" stroke-width="1.5"/><path d="M34 120h26v22H34z" fill="#F2B705" stroke="#1E2328" stroke-width="1.5"/><rect x="38" y="124" width="14" height="14" fill="#9DB3BF"/><path d="M96 146L146 98" stroke="#F2B705" stroke-width="8"/><path d="M96 146L146 98" stroke="#1E2328" stroke-width="1.5" fill="none"/>
+ <g class="stick"><path d="M146 98L176 196" stroke="#F2B705" stroke-width="7"/><path d="M168 190l22-4 10 22-34 4z" fill="#1E2328"/></g></g>
+<g class="sg" data-f="1" data-t="5"><path d="M150 170H176V322H304V170H330V346H150Z" fill="#CFCDC6" stroke="#1E2328" stroke-width="2"/><path d="M150 170H176V322H304V170H330V346H150Z" fill="url(#bstip)"/><g fill="#1E2328"><circle cx="156" cy="184" r="2.2"/><circle cx="168" cy="184" r="2.2"/><circle cx="310" cy="184" r="2.2"/><circle cx="322" cy="184" r="2.2"/><circle cx="156" cy="197" r="2.2"/><circle cx="168" cy="197" r="2.2"/><circle cx="310" cy="197" r="2.2"/><circle cx="322" cy="197" r="2.2"/><circle cx="156" cy="210" r="2.2"/><circle cx="168" cy="210" r="2.2"/><circle cx="310" cy="210" r="2.2"/><circle cx="322" cy="210" r="2.2"/><circle cx="156" cy="223" r="2.2"/><circle cx="168" cy="223" r="2.2"/><circle cx="310" cy="223" r="2.2"/><circle cx="322" cy="223" r="2.2"/><circle cx="156" cy="236" r="2.2"/><circle cx="168" cy="236" r="2.2"/><circle cx="310" cy="236" r="2.2"/><circle cx="322" cy="236" r="2.2"/><circle cx="156" cy="249" r="2.2"/><circle cx="168" cy="249" r="2.2"/><circle cx="310" cy="249" r="2.2"/><circle cx="322" cy="249" r="2.2"/><circle cx="156" cy="262" r="2.2"/><circle cx="168" cy="262" r="2.2"/><circle cx="310" cy="262" r="2.2"/><circle cx="322" cy="262" r="2.2"/><circle cx="156" cy="275" r="2.2"/><circle cx="168" cy="275" r="2.2"/><circle cx="310" cy="275" r="2.2"/><circle cx="322" cy="275" r="2.2"/><circle cx="156" cy="288" r="2.2"/><circle cx="168" cy="288" r="2.2"/><circle cx="310" cy="288" r="2.2"/><circle cx="322" cy="288" r="2.2"/><circle cx="156" cy="301" r="2.2"/><circle cx="168" cy="301" r="2.2"/><circle cx="310" cy="301" r="2.2"/><circle cx="322" cy="301" r="2.2"/><circle cx="156" cy="314" r="2.2"/><circle cx="168" cy="314" r="2.2"/><circle cx="310" cy="314" r="2.2"/><circle cx="322" cy="314" r="2.2"/><circle cx="158" cy="328" r="2.2"/><circle cx="158" cy="340" r="2.2"/><circle cx="171" cy="328" r="2.2"/><circle cx="171" cy="340" r="2.2"/><circle cx="184" cy="328" r="2.2"/><circle cx="184" cy="340" r="2.2"/><circle cx="197" cy="328" r="2.2"/><circle cx="197" cy="340" r="2.2"/><circle cx="210" cy="328" r="2.2"/><circle cx="210" cy="340" r="2.2"/><circle cx="223" cy="328" r="2.2"/><circle cx="223" cy="340" r="2.2"/><circle cx="236" cy="328" r="2.2"/><circle cx="236" cy="340" r="2.2"/><circle cx="249" cy="328" r="2.2"/><circle cx="249" cy="340" r="2.2"/><circle cx="262" cy="328" r="2.2"/><circle cx="262" cy="340" r="2.2"/><circle cx="275" cy="328" r="2.2"/><circle cx="275" cy="340" r="2.2"/><circle cx="288" cy="328" r="2.2"/><circle cx="288" cy="340" r="2.2"/><circle cx="301" cy="328" r="2.2"/><circle cx="301" cy="340" r="2.2"/><circle cx="314" cy="328" r="2.2"/><circle cx="314" cy="340" r="2.2"/><circle cx="327" cy="328" r="2.2"/><circle cx="327" cy="340" r="2.2"/></g><g fill="#F2B705" stroke="#1E2328"><rect x="157" y="318" width="8" height="34" rx="1"/><rect x="315" y="318" width="8" height="34" rx="1"/></g>
+ <g class="arrL" stroke="#9FD0E6" stroke-width="3" fill="#9FD0E6"><path d="M110 306H140M110 328H140"/><path d="M146 306l-10 -6v12zM146 328l-10 -6v12z" stroke="none"/></g><g class="arrR" stroke="#9FD0E6" stroke-width="3" fill="#9FD0E6"><path d="M370 306H340M370 328H340"/><path d="M334 306l10 -6v12zM334 328l10 -6v12z" stroke="none"/></g></g>
+<g class="sg" data-f="1" data-t="5"><rect x="176" y="174" width="128" height="148" fill="#1C2227"/><rect x="176" y="174" width="128" height="148" fill="#F3C969" opacity=".05"/><path d="M176 190H304" stroke="#5A6168" stroke-width="4"/><rect x="190" y="296" width="30" height="26" fill="#3A424A"/><circle cx="240" cy="186" r="4" fill="#F3C969"/></g>
+<g class="sg grow" data-f="2" data-t="5"><g stroke="#1E2328" stroke-width="2"><rect x="150" y="162" width="180" height="10" fill="#CFCDC6"/><rect x="150" y="124" width="180" height="8" fill="#CFCDC6"/><rect x="150" y="86" width="180" height="8" fill="#CFCDC6"/><rect x="150" y="48" width="180" height="8" fill="#CFCDC6"/><rect x="152" y="56" width="8" height="106" fill="#CFCDC6"/><rect x="236" y="56" width="8" height="106" fill="#CFCDC6"/><rect x="320" y="56" width="8" height="106" fill="#CFCDC6"/></g><rect x="150" y="48" width="180" height="124" fill="url(#bstip)"/></g>
+<g class="sg" data-f="2" data-t="4" fill="none" stroke="#8C949B" stroke-width="1.5"><path d="M132 60H150" /><path d="M132 79H150" /><path d="M132 98H150" /><path d="M132 117H150" /><path d="M132 136H150" /><path d="M132 155H150" /><path d="M132 56V170M150 56V170"/><path d="M132 60L150 79"/><path d="M132 98L150 117"/><path d="M132 136L150 155"/></g>
+<g class="sg" data-f="2" data-t="4"><circle cx="118" cy="152" r="4.5" fill="#F2B705"/><rect x="115" y="157" width="7" height="13" fill="#E8851A"/><circle cx="352" cy="152" r="4.5" fill="#F2B705"/><rect x="349" y="157" width="7" height="13" fill="#E8851A"/></g>
+<g class="sg" data-f="3" data-t="5"><rect x="150" y="56" width="180" height="114" fill="#D6D1C3"/><rect x="150" y="56" width="180" height="114" fill="url(#bstip)" opacity=".5"/><rect x="144" y="44" width="192" height="12" fill="#2B2410"/><rect x="150" y="164" width="180" height="6" fill="#9A9486"/><rect x="176" y="66" width="28" height="22" fill="#2B343B"/><rect x="234" y="66" width="28" height="22" fill="#2B343B"/><rect x="292" y="66" width="28" height="22" fill="#2B343B"/><rect x="176" y="104" width="28" height="22" fill="#2B343B"/><rect x="234" y="104" width="28" height="22" fill="#2B343B"/><rect x="292" y="104" width="28" height="22" fill="#2B343B"/><rect x="176" y="142" width="28" height="22" fill="#2B343B"/><rect x="292" y="142" width="28" height="22" fill="#2B343B"/><rect x="226" y="138" width="28" height="32" fill="#2B343B"/></g>
+<g class="sg" data-f="4" data-t="5"><rect x="176" y="66" width="28" height="22" fill="#6F8794" opacity="0.7"/><path d="M190 66v22M176 77h28" stroke="#1E2328" stroke-width="1.5"/><rect x="174" y="88" width="32" height="3" fill="#CFCDC6"/><rect x="234" y="66" width="28" height="22" fill="#F3C969" opacity="0.95"/><path d="M248 66v22M234 77h28" stroke="#1E2328" stroke-width="1.5"/><rect x="232" y="88" width="32" height="3" fill="#CFCDC6"/><rect x="292" y="66" width="28" height="22" fill="#F3C969" opacity="0.95"/><path d="M306 66v22M292 77h28" stroke="#1E2328" stroke-width="1.5"/><rect x="290" y="88" width="32" height="3" fill="#CFCDC6"/><rect x="176" y="104" width="28" height="22" fill="#F3C969" opacity="0.95"/><path d="M190 104v22M176 115h28" stroke="#1E2328" stroke-width="1.5"/><rect x="174" y="126" width="32" height="3" fill="#CFCDC6"/><rect x="234" y="104" width="28" height="22" fill="#6F8794" opacity="0.7"/><path d="M248 104v22M234 115h28" stroke="#1E2328" stroke-width="1.5"/><rect x="232" y="126" width="32" height="3" fill="#CFCDC6"/><rect x="292" y="104" width="28" height="22" fill="#F3C969" opacity="0.95"/><path d="M306 104v22M292 115h28" stroke="#1E2328" stroke-width="1.5"/><rect x="290" y="126" width="32" height="3" fill="#CFCDC6"/><rect x="176" y="142" width="28" height="22" fill="#F3C969" opacity="0.95"/><path d="M190 142v22M176 153h28" stroke="#1E2328" stroke-width="1.5"/><rect x="174" y="164" width="32" height="3" fill="#CFCDC6"/><rect x="292" y="142" width="28" height="22" fill="#6F8794" opacity="0.7"/><path d="M306 142v22M292 153h28" stroke="#1E2328" stroke-width="1.5"/><rect x="290" y="164" width="32" height="3" fill="#CFCDC6"/><rect x="226" y="138" width="28" height="32" fill="#F3C969" stroke="#1E2328" stroke-width="2"/><path d="M240 138v32" stroke="#1E2328" stroke-width="1.5"/><circle cx="240" cy="130" r="80" fill="#F3C969" opacity=".08"/></g>
+<g class="sg" data-f="0" data-t="3" fill="none" stroke="#F2B705" stroke-width="2.5"><path d="M418 170V40M430 170V40"/><g stroke-width="1.8"><path d="M418 40L430 54L418 68" /><path d="M418 68L430 82L418 96" /><path d="M418 96L430 110L418 124" /><path d="M418 124L430 138L418 152" /><path d="M418 152L430 166L418 180" /></g><path d="M250 40H470M250 52H470" /><g stroke-width="1.6"><path d="M250 40L264 52L278 40" /><path d="M278 40L292 52L306 40" /><path d="M306 40L320 52L334 40" /><path d="M334 40L348 52L362 40" /><path d="M362 40L376 52L390 40" /><path d="M390 40L404 52L418 40" /><path d="M418 40L432 52L446 40" /><path d="M446 40L460 52L474 40" /></g><rect x="436" y="40" width="22" height="14" fill="#1E2328" stroke="none"/><rect x="408" y="26" width="30" height="14" fill="#F2B705" stroke="#1E2328" stroke-width="1.5"/>
+ <g class="hook" stroke="#1E2328" stroke-width="1.5"><path d="M300 52V108"/><rect x="291" y="108" width="18" height="14" fill="#CFCDC6" stroke="#1E2328" stroke-width="2"/><path d="M291 122l9 10 9-10z" fill="#F2B705"/></g></g>
+<g class="sg" data-f="5" data-t="5"><rect x="0" y="0" width="480" height="400" fill="url(#bglow)"/><ellipse cx="112" cy="168" rx="22" ry="14" fill="#46553A"/><ellipse cx="116" cy="165" rx="17" ry="11" fill="#5A6B49"/><ellipse cx="366" cy="168" rx="26" ry="16" fill="#46553A"/><ellipse cx="370" cy="165" rx="21" ry="13" fill="#5A6B49"/><ellipse cx="96" cy="168" rx="14" ry="10" fill="#46553A"/><ellipse cx="100" cy="165" rx="9" ry="7" fill="#5A6B49"/><rect x="238" y="-2" width="3" height="50" fill="#1E2328"/><path d="M241 2h66l-13 14 13 14h-66z" fill="#F2B705" stroke="#1E2328" stroke-width="1.5"/><text x="250" y="21" font-size="12" font-weight="600" fill="#1E2328">Übergabe</text></g>
+</svg>
+</div></section>
+
+<section class="wanne" id="weisse-wanne"><div class="wrap">
+ <div class="big">10<small>Jahre Garantie</small></div>
+ <div>
+  <h2>Weiße Wanne</h2>
+  <p class="lead" style="margin-bottom:0">Eine unserer Spezialitäten. Überall dort, wo Grundwasser Probleme macht, schützt sie das Gebäude von unten und von der Seite.</p>
+  <ul>
+   <li>Wasserundurchlässiger Beton statt zusätzlicher Dichtungsbahnen</li>
+   <li>Für schwierige Grundwasserverhältnisse</li>
+   <li>Zehn Jahre Garantie auf die Ausführung</li>
+  </ul>
+  <a class="btn" href="#kontakt">Weiße Wanne anfragen</a>
+ </div>
+ <div class="calc">
+  <div>
+   <h3>Wie viel Druck steht auf der Bodenplatte?</h3>
+   <p>Stellen Sie ein, wie tief die Unterkante Ihres Gebäudes unter dem Grundwasserspiegel liegt.</p>
+   <label for="depth">Tiefe unter Grundwasserspiegel: <strong><span id="hv">4</span> m</strong></label>
+   <input id="depth" type="range" min="1" max="10" step="0.5" value="4">
+   <div class="sc"><span>1 m</span><span>10 m</span></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div><b id="kpa">39,2</b><span>kPa Wasserdruck</span></div>
+   <div><b id="ton">4,0</b><span>Tonnen pro m² Auftrieb</span></div>
+   <div class="bar"><i id="bar"></i></div>
+  </div>
+  <p class="fine">Richtwert für ruhendes Wasser (1 m Wassersäule ≈ 9,81 kPa). Ersetzt keine statische Berechnung.</p>
+ </div>
+</div></section>
+
+<section id="referenzen"><div class="wrap">
+ <h2>Referenzen</h2>
+ <p class="lead">Ausgewählte Projekte. Ein Klick öffnet die Details.</p>
+ <div class="refs" id="refs">
+  <button class="card" aria-expanded="false"><div class="ph">Foto folgt</div><div class="tx"><h3>Deurex</h3><p>Industriebau</p><div class="more">Projektbeschreibung, Leistungen und Bauzeit folgen nach Abstimmung mit dem Kunden.</div></div></button>
+  <button class="card" aria-expanded="false"><div class="ph">Foto folgt</div><div class="tx"><h3>Lidl</h3><p>Handelsbau</p><div class="more">Projektbeschreibung, Leistungen und Bauzeit folgen nach Abstimmung mit dem Kunden.</div></div></button>
+  <button class="card" aria-expanded="false"><div class="ph">Foto folgt</div><div class="tx"><h3>Seitec</h3><p>Gewerbebau</p><div class="more">Projektbeschreibung, Leistungen und Bauzeit folgen nach Abstimmung mit dem Kunden.</div></div></button>
+  <button class="card" aria-expanded="false"><div class="ph">Foto folgt</div><div class="tx"><h3>Südzucker</h3><p>Industriebau</p><div class="more">Projektbeschreibung, Leistungen und Bauzeit folgen nach Abstimmung mit dem Kunden.</div></div></button>
+  <button class="card" aria-expanded="false"><div class="ph">Foto folgt</div><div class="tx"><h3>MIBRAG</h3><p>Industriebau</p><div class="more">Projektbeschreibung, Leistungen und Bauzeit folgen nach Abstimmung mit dem Kunden.</div></div></button>
+  <button class="card" aria-expanded="false"><div class="ph">Foto folgt</div><div class="tx"><h3>Wäscherei Zeitz</h3><p>Gewerbebau</p><div class="more">Projektbeschreibung, Leistungen und Bauzeit folgen nach Abstimmung mit dem Kunden.</div></div></button>
+ </div>
+ <div class="clients" aria-label="Unsere Kunden"><span>Lidl</span><span>Südzucker</span><span>MIBRAG</span><span>Deurex</span><span>Seitec</span></div>
+</div></section>
+
+<section class="about" id="ueber-uns"><div class="wrap">
+ <div>
+  <h2>Über uns</h2>
+  <p>Die SMR Bau GmbH Zeitz ist ein mittelständisches Unternehmen im südlichen Sachsen-Anhalt. Im Hoch-, Tief- und Ingenieurbau arbeiten wir in der Region Halle-Leipzig und überregional.</p>
+  <p>Unser Schwerpunkt liegt im Hoch- und Industriebau. Qualifiziertes Fachpersonal mit langjähriger Erfahrung sorgt für intelligente Lösungen und sichere Qualität in der Ausführung.</p>
+ </div>
+ <div class="box">
+  <h3>Wir bilden aus</h3>
+  <p style="margin:0">Wir geben unser Wissen an junge Leute weiter. Die Lehrlingsausbildung ist fester Bestandteil unseres Unternehmens.</p>
+ </div>
+</div></section>
+
+<section class="where" id="standort">
+<div class="scene"><svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120F06"/><stop offset="1" stop-color="#4A3F18"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".8"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A0803" stop-opacity=".92"/><stop offset=".55" stop-color="#0A0803" stop-opacity=".35"/><stop offset="1" stop-color="#0A0803" stop-opacity=".1"/></linearGradient></defs>
+<rect width="1200" height="440" fill="url(#csky)"/>
+<path d="M150 250l40-35h340l30 35zM650 250l30-35h340l40 35z" fill="#2B2410"/>
+<rect x="160" y="250" width="400" height="150" fill="#8F7C35"/><rect x="640" y="250" width="400" height="150" fill="#8F7C35"/>
+<rect x="560" y="130" width="80" height="270" fill="#9A853A"/>
+<path d="M552 132Q600 30 648 132Z" fill="#2B2410"/><rect x="588" y="52" width="24" height="34" fill="#2B2410"/><path d="M596 52l4-24 4 24z" fill="#2B2410"/>
+<circle cx="600" cy="190" r="24" fill="#2B2410" stroke="#D9C26A" stroke-width="3"/><path d="M600 190v-14M600 190l10 6" stroke="#F3D77A" stroke-width="2"/>
+<rect x="584" y="240" width="14" height="22" fill="#F3D77A"/><rect x="604" y="240" width="14" height="22" fill="#2B2410"/>
+<rect x="1040" y="290" width="76" height="110" fill="#A18C3E"/><path d="M1028 292l50-92 50 92z" fill="#2B2410"/>
+<rect x="30" y="345" width="130" height="55" fill="#7C6B2E"/>
+<rect x="175" y="282" width="14" height="22" fill="#2B2410"/><rect x="215" y="282" width="14" height="22" fill="#F3D77A"/><rect x="255" y="282" width="14" height="22" fill="#2B2410"/><rect x="295" y="282" width="14" height="22" fill="#2B2410"/><rect x="335" y="282" width="14" height="22" fill="#2B2410"/><rect x="375" y="282" width="14" height="22" fill="#2B2410"/><rect x="415" y="282" width="14" height="22" fill="#F3D77A"/><rect x="455" y="282" width="14" height="22" fill="#2B2410"/><rect x="495" y="282" width="14" height="22" fill="#2B2410"/><rect x="535" y="282" width="14" height="22" fill="#2B2410"/><rect x="175" y="322" width="14" height="22" fill="#2B2410"/><rect x="215" y="322" width="14" height="22" fill="#2B2410"/><rect x="255" y="322" width="14" height="22" fill="#2B2410"/><rect x="295" y="322" width="14" height="22" fill="#F3D77A"/><rect x="335" y="322" width="14" height="22" fill="#2B2410"/><rect x="375" y="322" width="14" height="22" fill="#2B2410"/><rect x="415" y="322" width="14" height="22" fill="#2B2410"/><rect x="455" y="322" width="14" height="22" fill="#2B2410"/><rect x="495" y="322" width="14" height="22" fill="#F3D77A"/><rect x="535" y="322" width="14" height="22" fill="#2B2410"/><rect x="175" y="362" width="14" height="22" fill="#F3D77A"/><rect x="215" y="362" width="14" height="22" fill="#2B2410"/><rect x="255" y="362" width="14" height="22" fill="#2B2410"/><rect x="295" y="362" width="14" height="22" fill="#2B2410"/><rect x="335" y="362" width="14" height="22" fill="#2B2410"/><rect x="375" y="362" width="14" height="22" fill="#F3D77A"/><rect x="415" y="362" width="14" height="22" fill="#2B2410"/><rect x="455" y="362" width="14" height="22" fill="#2B2410"/><rect x="495" y="362" width="14" height="22" fill="#2B2410"/><rect x="535" y="362" width="14" height="22" fill="#2B2410"/><rect x="655" y="282" width="14" height="22" fill="#2B2410"/><rect x="695" y="282" width="14" height="22" fill="#2B2410"/><rect x="735" y="282" width="14" height="22" fill="#2B2410"/><rect x="775" y="282" width="14" height="22" fill="#2B2410"/><rect x="815" y="282" width="14" height="22" fill="#F3D77A"/><rect x="855" y="282" width="14" height="22" fill="#2B2410"/><rect x="895" y="282" width="14" height="22" fill="#2B2410"/><rect x="935" y="282" width="14" height="22" fill="#2B2410"/><rect x="975" y="282" width="14" height="22" fill="#2B2410"/><rect x="1015" y="282" width="14" height="22" fill="#F3D77A"/><rect x="655" y="322" width="14" height="22" fill="#2B2410"/><rect x="695" y="322" width="14" height="22" fill="#F3D77A"/><rect x="735" y="322" width="14" height="22" fill="#2B2410"/><rect x="775" y="322" width="14" height="22" fill="#2B2410"/><rect x="815" y="322" width="14" height="22" fill="#2B2410"/><rect x="855" y="322" width="14" height="22" fill="#2B2410"/><rect x="895" y="322" width="14" height="22" fill="#F3D77A"/><rect x="935" y="322" width="14" height="22" fill="#2B2410"/><rect x="975" y="322" width="14" height="22" fill="#2B2410"/><rect x="1015" y="322" width="14" height="22" fill="#2B2410"/><rect x="655" y="362" width="14" height="22" fill="#2B2410"/><rect x="695" y="362" width="14" height="22" fill="#2B2410"/><rect x="735" y="362" width="14" height="22" fill="#2B2410"/><rect x="775" y="362" width="14" height="22" fill="#F3D77A"/><rect x="815" y="362" width="14" height="22" fill="#2B2410"/><rect x="855" y="362" width="14" height="22" fill="#2B2410"/><rect x="895" y="362" width="14" height="22" fill="#2B2410"/><rect x="935" y="362" width="14" height="22" fill="#2B2410"/><rect x="975" y="362" width="14" height="22" fill="#F3D77A"/><rect x="1015" y="362" width="14" height="22" fill="#2B2410"/><rect x="215" y="232" width="12" height="16" fill="#2B2410"/><rect x="275" y="232" width="12" height="16" fill="#2B2410"/><rect x="335" y="232" width="12" height="16" fill="#2B2410"/><rect x="395" y="232" width="12" height="16" fill="#2B2410"/><rect x="455" y="232" width="12" height="16" fill="#2B2410"/><rect x="515" y="232" width="12" height="16" fill="#2B2410"/><rect x="695" y="232" width="12" height="16" fill="#2B2410"/><rect x="755" y="232" width="12" height="16" fill="#2B2410"/><rect x="815" y="232" width="12" height="16" fill="#2B2410"/><rect x="875" y="232" width="12" height="16" fill="#2B2410"/><rect x="935" y="232" width="12" height="16" fill="#2B2410"/><rect x="995" y="232" width="12" height="16" fill="#2B2410"/>
+<rect y="396" width="1200" height="44" fill="#0E0B04"/>
+<circle cx="130" cy="392" r="60" fill="url(#glow)" opacity=".7"/><circle cx="1010" cy="392" r="55" fill="url(#glow)" opacity=".6"/>
+<g stroke="#0E0B04" stroke-width="3" fill="none" opacity=".9"><path d="M80 400V300M80 330l-28-26M80 316l30-30M1150 400V290M1150 320l-30-24M1150 306l26-28"/></g>
+<rect width="1200" height="440" fill="url(#shade)"/></svg></div>
+<div class="wrap whin">
+ <div>
+  <h2>Wo wir sind</h2>
+  <p class="addr">SMR Bau GmbH Zeitz<br>Auestraße 7–9<br>06712 Zeitz</p>
+  <p class="cap" id="cap" aria-live="polite">Wir bauen in der Region Halle–Leipzig und überregional. Wählen Sie eine Stadt, um die Entfernung ab Zeitz zu sehen.</p>
+  <div class="chips"><button class="chip" data-k="halle">Halle (Saale)</button><button class="chip" data-k="leipzig">Leipzig</button><button class="chip" data-k="magdeburg">Magdeburg</button></div>
+  <p class="fine2">Entfernungen als Luftlinie gerundet.</p>
+ </div>
+ <svg class="map" viewBox="74 4 324 410" role="img" aria-label="Karte von Sachsen-Anhalt mit dem Standort Zeitz">
+<polygon points="199,12 186,23 186,27 183,32 169,42 159,42 144,38 130,38 121,47 106,49 101,54 102,62 108,79 116,91 122,97 122,102 125,108 125,116 121,122 121,127 132,137 132,142 129,145 135,155 137,162 137,167 131,171 134,176 134,181 127,187 126,193 124,196 99,197 91,200 83,207 83,211 89,225 89,232 85,236 83,241 83,250 92,264 94,271 98,277 103,279 109,279 114,282 117,282 119,284 119,293 125,299 128,313 132,320 135,321 146,320 151,323 166,323 175,326 180,331 186,341 186,345 176,353 176,357 179,360 185,361 188,364 188,376 191,380 213,378 220,386 225,389 238,389 254,403 271,404 275,406 283,406 291,393 291,391 286,388 287,373 288,372 324,372 322,370 322,366 324,364 324,362 284,362 286,364 285,369 280,369 278,367 277,352 273,341 273,337 276,335 276,333 272,329 272,314 273,313 274,298 288,290 294,288 299,288 304,283 313,281 325,282 332,274 342,274 346,270 352,270 358,273 367,273 368,274 373,274 379,271 389,261 387,230 385,225 382,222 380,226 375,226 364,221 357,216 350,215 345,211 328,204 323,205 319,209 314,209 306,202 296,201 287,195 285,190 278,183 276,179 276,174 281,168 281,165 277,160 277,156 282,146 282,127 285,120 285,116 284,115 279,115 273,110 271,111 266,110 267,97 273,91 275,86 275,82 273,78 274,54 272,48 269,44 260,44 258,41 254,43 240,42 232,35 230,31 222,24 218,24 214,22 208,14 205,12" fill="#F4F3EF" fill-opacity=".86" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="212" y="222" text-anchor="middle" class="reg">Sachsen-Anhalt</text><line id="ln-halle" x1="265" y1="367" x2="245.2" y2="286.3" class="ln"/><line id="ln-leipzig" x1="265" y1="367" x2="264.9" y2="316.7" class="ln"/><line id="ln-magdeburg" x1="265" y1="367" x2="205.7" y2="166.3" class="ln"/><g class="city" data-k="halle" data-n="Halle (Saale)" data-d="ca. 50 km" tabindex="0" role="button" aria-label="Halle (Saale), Entfernung anzeigen"><circle cx="245.2" cy="286.3" r="14" fill="transparent"/><circle class="dot" cx="245.2" cy="286.3" r="4.5"/><text x="236.2" y="290.3" text-anchor="end">Halle</text></g><g class="city" data-k="leipzig" data-n="Leipzig" data-d="ca. 35 km" tabindex="0" role="button" aria-label="Leipzig, Entfernung anzeigen"><circle cx="264.9" cy="316.7" r="14" fill="transparent"/><circle class="dot" cx="264.9" cy="316.7" r="4.5"/><text x="255.89999999999998" y="320.7" text-anchor="end">Leipzig</text></g><g class="city" data-k="magdeburg" data-n="Magdeburg" data-d="ca. 125 km" tabindex="0" role="button" aria-label="Magdeburg, Entfernung anzeigen"><circle cx="205.7" cy="166.3" r="14" fill="transparent"/><circle class="dot" cx="205.7" cy="166.3" r="4.5"/><text x="214.7" y="170.3" text-anchor="start">Magdeburg</text></g>
+<circle class="ring" cx="265" cy="367" r="6"/><circle cx="265" cy="367" r="7" fill="#F2B705" stroke="#1E2328" stroke-width="2.5"/>
+<text x="252" y="372" text-anchor="end" class="zt">Zeitz</text></svg>
+</div></section>
+
+<section class="contact" id="kontakt"><div class="wrap">
+ <div>
+  <h2>Kontakt</h2>
+  <p class="lead" style="margin-bottom:0">Beschreiben Sie kurz Ihr Vorhaben. Unsere Mitarbeiter melden sich bei Ihnen.</p>
+  <dl>
+   <dt>Telefon</dt><dd><a href="tel:+493441219999">03441-21 99 99</a></dd>
+   <dt>E-Mail</dt><dd><a href="mailto:kontakt@smr-zeitz.de">kontakt@smr-zeitz.de</a></dd>
+   <dt>Adresse</dt><dd>SMR Bau GmbH Zeitz<br>Auestraße 7–9<br>06712 Zeitz</dd>
+  </dl>
+ </div>
+ <div id="formbox">
+  <form id="form" novalidate>
+   <fieldset><legend>Ihr Vorhaben</legend>
+    <label>Objektart<select name="o"><option>Industrie- und Gewerbebau</option><option>Handel</option><option>Öffentlicher Bau</option><option>Wohnungsbau</option><option>Bestand und Sanierung</option></select></label>
+    <div class="chk" role="group" aria-label="Leistungen">
+     <label class="pill"><input type="checkbox" name="l">Rohbau</label><label class="pill"><input type="checkbox" name="l">Tiefbau</label><label class="pill"><input type="checkbox" name="l">Weiße Wanne</label><label class="pill"><input type="checkbox" name="l">Sanierung und Boden</label><label class="pill"><input type="checkbox" name="l">Ausbau</label>
+    </div>
+    <div class="row"><label>Gewünschter Baubeginn<select name="b"><option>Sofort</option><option>In 1 bis 3 Monaten</option><option>In 3 bis 6 Monaten</option><option>Später oder offen</option></select></label><label>Ort der Baustelle<input name="s" autocomplete="off"></label></div>
+   </fieldset>
+   <fieldset><legend>Unterlagen</legend>
+    <div class="drop" id="drop"><p><strong>Zeichnungen und Leistungsverzeichnis hier ablegen</strong> oder <button type="button" class="lnk" id="pick">Dateien auswählen</button></p><p class="fine3">PDF, GAEB (x83, x84), Excel, DWG, DXF, ZIP. Bis 25 MB pro Datei, maximal 10 Dateien.</p><input type="file" id="files" multiple accept=".pdf,.dwg,.dxf,.xls,.xlsx,.x83,.x84,.d83,.d84,.zip,.jpg,.png" hidden></div>
+    <ul class="flist" id="flist"></ul><p class="ferr" id="ferr" role="alert"></p>
+   </fieldset>
+   <fieldset><legend>Kontakt</legend>
+    <div class="row"><label>Firma<input name="f" autocomplete="organization"></label><label>Name<input name="n" required autocomplete="name"></label></div>
+    <label>Telefon oder E-Mail<input name="c" required autocomplete="email"></label>
+    <label>Nachricht<textarea name="m"></textarea></label>
+    <label class="cons"><input type="checkbox" name="d" required><span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden. Mehr in der <a href="#datenschutz" data-dlg="datenschutz">Datenschutzerklärung</a>.</span></label>
+   </fieldset>
+   <button class="btn" type="submit" style="justify-self:start">Anfrage senden</button>
+   <p id="err" style="color:#B3261E;margin:0;display:none" role="alert"></p>
+  </form>
+  <div class="ok" role="status"><h3>Anfrage gesendet</h3><p style="margin:0">Danke. Wir melden uns bei Ihnen. (Prototyp: es wurde nichts verschickt.)</p><p id="okf" style="margin:10px 0 0"></p></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 SMR Bau GmbH Zeitz</span><span><a href="#impressum" data-dlg="impressum">Impressum</a><a href="#datenschutz" data-dlg="datenschutz">Datenschutz</a><a href="#" id="cookie-open">Cookie-Einstellungen</a></span></div></footer>
+
+<div class="mbar"><a class="btn" href="tel:+493441219999">Anrufen</a><a class="btn ghost" href="#kontakt">Anfrage</a></div>
+<div id="cc" role="dialog" aria-label="Cookie-Hinweis" hidden><p>Diese Seite nutzt nur technisch notwendige Speicherung. Externe Dienste wie Karten oder Statistik laden wir erst mit Ihrer Zustimmung.</p><div><button class="btn ghost" id="cc-n">Nur notwendige</button><button class="btn" id="cc-a">Alle akzeptieren</button></div></div>
+<dialog id="dlg" aria-label="Rechtliche Hinweise"><button class="lnk" id="dlgx" style="float:right">Schließen</button><div id="dlgbody"></div></dialog>
+<template id="t-impressum"><h3>Impressum</h3><p class="draft">Entwurf. Platzhalter in eckigen Klammern vor dem Livegang ergänzen und rechtlich prüfen lassen.</p><p><strong>Angaben gemäß § 5 DDG</strong><br>SMR Bau GmbH Zeitz<br>Auestraße 7–9<br>06712 Zeitz</p><p>Vertreten durch: [Geschäftsführer]<br>Registergericht: [Amtsgericht]<br>Registernummer: [HRB …]<br>USt-IdNr.: [DE …]</p><p>Telefon: 03441-21 99 99<br>E-Mail: kontakt@smr-zeitz.de</p><p>Verantwortlich für den Inhalt: [Name, Anschrift]</p></template>
+<template id="t-datenschutz"><h3>Datenschutzerklärung</h3><p class="draft">Entwurf. Bitte mit einem Generator oder durch eine Kanzlei auf den tatsächlichen Betrieb abstimmen.</p><p><strong>Verantwortlicher</strong><br>SMR Bau GmbH Zeitz, Auestraße 7–9, 06712 Zeitz, kontakt@smr-zeitz.de</p><p><strong>Hosting</strong><br>[Anbieter, Serverstandort, Auftragsverarbeitung]</p><p><strong>Anfrageformular</strong><br>Wir verarbeiten Ihre Angaben und hochgeladene Dateien, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b und f DSGVO). Die Daten werden gelöscht, sobald sie dafür nicht mehr erforderlich sind und keine Aufbewahrungspflichten bestehen.</p><p><strong>Cookies und lokale Speicherung</strong><br>Wir speichern nur Ihre Auswahl im Cookie-Hinweis. Weitere Dienste werden erst nach Einwilligung geladen.</p><p><strong>Ihre Rechte</strong><br>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch sowie Beschwerde bei einer Aufsichtsbehörde.</p></template>
+<script>
+(function(){
+ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+ // mobile menu
+ var b=$('#burger'),m=$('#menu');
+ b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+ $$('#menu a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+ // service filter
+ $$('.tab').forEach(function(t){t.addEventListener('click',function(){
+  $$('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+  var f=t.dataset.f;
+  $$('#svc li').forEach(function(li){li.hidden=!(f==='all'||li.dataset.g===f)});
+ })});
+ // reference cards
+ $$('.card').forEach(function(c){c.addEventListener('click',function(){
+  var o=c.getAttribute('aria-expanded')==='true';
+  $$('.card').forEach(function(x){x.setAttribute('aria-expanded','false')});
+  c.setAttribute('aria-expanded',!o);
+ })});
+ // diagram
+ var txt={
+  a:'Bodenplatte: wasserundurchlässiger Beton. Sie nimmt den Wasserdruck von unten auf, ohne dass Wasser durchdringt.',
+  b:'Außenwände: gleicher Beton, durchgehend bis zur Platte. So entsteht eine geschlossene Wanne um das Untergeschoss.',
+  c:'Fugenband: dichtet die Arbeitsfugen zwischen Platte und Wand. Hier kommt es auf saubere Ausführung an.',
+  d:'Gebäude: bleibt im Untergeschoss trocken, auch bei hohem Grundwasserstand.'};
+ var note=$('#note');
+ $$('.hit').forEach(function(h){
+  function go(){$$('.hit').forEach(function(x){x.classList.remove('act')});h.classList.add('act');note.textContent=tr(txt[h.dataset.k])}
+  h.addEventListener('click',go);
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+ });
+ // placeholder scenes
+ var g='<rect y="210" width="400" height="70" fill="#3A424A"/><rect y="210" width="400" height="5" fill="#F2B705"/>',D='#1E2328',Y='#F2B705',W='#F4F3EF';
+ var sc=[
+  ['#C9D3D8','<circle cx="276" cy="38" r="15" fill="#fff" opacity=".7"/><circle cx="292" cy="20" r="11" fill="#fff" opacity=".5"/><rect x="60" y="130" width="190" height="80" fill="'+D+'"/><path d="M60 130l40-34v34zM110 130l40-34v34zM160 130l40-34v34zM210 130l40-34v34z" fill="'+D+'"/><rect x="264" y="58" width="26" height="152" fill="'+D+'"/><rect x="262" y="52" width="30" height="8" fill="'+Y+'"/><rect x="304" y="96" width="22" height="114" fill="'+D+'"/><g fill="'+Y+'"><rect x="78" y="158" width="28" height="22"/><rect x="122" y="158" width="28" height="22"/><rect x="166" y="158" width="28" height="22"/><rect x="210" y="158" width="28" height="22"/></g>'],
+  ['#DCD6C6','<rect x="36" y="128" width="328" height="82" fill="'+D+'"/><rect x="36" y="118" width="328" height="12" fill="#5A6168"/><rect x="58" y="138" width="120" height="28" fill="'+Y+'"/><rect x="214" y="150" width="110" height="60" fill="#9DB3BF"/><path d="M269 150v60" stroke="'+D+'" stroke-width="3"/><g stroke="'+W+'" stroke-width="3" opacity=".7"><path d="M60 236h60M150 236h60M240 236h60M60 258h60M150 258h60M240 258h60"/></g>'],
+  ['#D2D8CF','<rect x="40" y="120" width="320" height="90" fill="'+D+'"/><path d="M40 120l50-44v44zM120 120l50-44v44zM200 120l50-44v44zM280 120l50-44v44z" fill="#2B3138"/><path d="M90 76v44M170 76v44M250 76v44M330 76v44" stroke="#9DB3BF" stroke-width="6"/><rect x="150" y="160" width="100" height="50" fill="'+Y+'"/><path d="M200 160v50" stroke="'+D+'" stroke-width="3"/>'],
+  ['#E3DDD0','<g fill="'+D+'"><rect x="70" y="90" width="60" height="120"/><ellipse cx="100" cy="90" rx="30" ry="10"/><rect x="170" y="60" width="60" height="150"/><ellipse cx="200" cy="60" rx="30" ry="10"/><rect x="270" y="100" width="60" height="110"/><ellipse cx="300" cy="100" rx="30" ry="10"/></g><rect x="70" y="130" width="260" height="10" fill="'+Y+'"/><rect x="60" y="176" width="280" height="34" fill="#2B3138"/>'],
+  ['#E0D3C2','<path d="M0 210l90-50 90 36 100-60 120 70v34H0z" fill="#C6B49C"/><path d="M120 210l40-130 40 130" fill="none" stroke="'+D+'" stroke-width="7"/><path d="M134 168h52M144 130h32" stroke="'+D+'" stroke-width="5"/><path d="M160 80L350 160" stroke="'+D+'" stroke-width="10"/><path d="M350 160v50" stroke="'+D+'" stroke-width="8"/><circle cx="160" cy="80" r="9" fill="'+Y+'"/><rect x="30" y="186" width="60" height="24" fill="'+Y+'"/><circle cx="44" cy="212" r="9" fill="'+D+'"/><circle cx="78" cy="212" r="9" fill="'+D+'"/>'],
+  ['#CFD6DD','<rect x="70" y="90" width="210" height="120" fill="'+D+'"/><rect x="300" y="44" width="28" height="166" fill="'+D+'"/><rect x="298" y="38" width="32" height="8" fill="'+Y+'"/><circle cx="320" cy="24" r="12" fill="#fff" opacity=".7"/><g fill="#9DB3BF"><rect x="88" y="108" width="34" height="34"/><rect x="134" y="108" width="34" height="34"/><rect x="180" y="108" width="34" height="34"/><rect x="226" y="108" width="34" height="34"/></g><rect x="88" y="164" width="60" height="46" fill="'+Y+'"/>']
+ ];
+ $$('.card .ph').forEach(function(p,i){var s=sc[i];if(s)p.innerHTML='<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="280" fill="'+s[0]+'"/>'+g+s[1]+'</svg><em>Platzhalterbild</em>'});
+ // form
+ // pressure calculator
+ var dep=$('#depth');
+ function calc(){var h=parseFloat(dep.value),f=function(n){return n.toFixed(1).replace('.',',')};$('#hv').textContent=f(h).replace(',0','');$('#kpa').textContent=f(h*9.81);$('#ton').textContent=f(h);$('#bar').style.width=h*10+'%'}
+ dep.addEventListener('input',calc);calc();
+ // map
+ function pick(k){var c=null;$$('.city').forEach(function(x){var on=x.dataset.k===k;x.classList.toggle('act',on);if(on)c=x});
+  $$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k)});
+  $$('.ln').forEach(function(l){l.classList.toggle('on',l.id==='ln-'+k)});
+  if(c)$('#cap').textContent=lang==='en'?c.dataset.n+' is '+c.dataset.d.replace('ca.','approx.')+' from Zeitz (straight line).':c.dataset.n+' liegt '+c.dataset.d+' von Zeitz entfernt (Luftlinie).'}
+ $$('.city').forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.k)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(c.dataset.k)}})});
+ $$('.chip').forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.k)})});
+ var lang='de';
+ // construction timeline
+ var bau=$('#bauablauf'),stl=$$('#steps li'),sgs=$$('.bau .sg'),pf=$('#pfill'),tk=false;
+ function bs(){tk=false;var r=bau.getBoundingClientRect(),sp=r.height-innerHeight,p=Math.max(0,Math.min(1,-r.top/(sp||1))),s=Math.min(5,Math.floor(p*6));
+  sgs.forEach(function(g){g.classList.toggle('on',s>=+g.dataset.f&&s<=+g.dataset.t)});
+  stl.forEach(function(li,i){li.classList.toggle('on',i===s)});pf.style.width=(p*100)+'%'}
+ window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(bs)}},{passive:true});window.addEventListener('resize',bs);bs();
+ stl.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){window.scrollTo({top:bau.offsetTop+(i+.5)/6*(bau.offsetHeight-innerHeight),behavior:'smooth'})})});
+ // file upload
+ var files=[],dz=$('#drop'),fi=$('#files'),fl=$('#flist'),fe=$('#ferr');
+ function fsz(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+ function frender(){fl.innerHTML='';files.forEach(function(f,i){var li=document.createElement('li'),s=document.createElement('div');s.textContent=f.name;var z=document.createElement('span');z.textContent=fsz(f.size);s.appendChild(z);
+  var x=document.createElement('button');x.type='button';x.className='lnk';x.textContent=lang==='en'?'Remove':'Entfernen';x.addEventListener('click',function(){files.splice(i,1);frender()});li.appendChild(s);li.appendChild(x);fl.appendChild(li)})}
+ function fadd(list){fe.textContent='';Array.prototype.forEach.call(list,function(f){
+  if(f.size>26214400){fe.textContent=(lang==='en'?'Too large (max. 25 MB): ':'Zu groß (max. 25 MB): ')+f.name}
+  else if(files.length>=10){fe.textContent=lang==='en'?'Maximum 10 files.':'Maximal 10 Dateien.'}
+  else if(!files.some(function(g){return g.name===f.name&&g.size===f.size}))files.push(f)});frender()}
+ $('#pick').addEventListener('click',function(){fi.click()});fi.addEventListener('change',function(){fadd(fi.files);fi.value=''});
+ ['dragenter','dragover'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.add('over')})});
+ ['dragleave','drop'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.remove('over')})});
+ dz.addEventListener('drop',function(e){fadd(e.dataTransfer.files)});
+ // form
+ $('#form').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=[];
+  if(!f.n.value.trim())m.push('Name');if(!f.c.value.trim())m.push('Telefon oder E-Mail');if(!f.d.checked)m.push('Einwilligung');
+  var er=$('#err');er.style.display=m.length?'block':'none';er.textContent=(lang==='en'?'Please complete: ':'Bitte ergänzen: ')+m.map(tr).join(', ')+'.';
+  if(!m.length){$('#okf').textContent=files.length?files.length+(lang==='en'?' file(s) attached.':' Datei(en) angehängt.'):'';$('#formbox').classList.add('sent')}});
+ // legal dialogs + cookie banner
+ var dlg=$('#dlg');
+ $$('[data-dlg]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$('#dlgbody').innerHTML=$('#t-'+a.dataset.dlg).innerHTML;dlg.showModal()})});
+ $('#dlgx').addEventListener('click',function(){dlg.close()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+ var cc=$('#cc');function ccv(){try{return localStorage.getItem('smr-cc')}catch(e){return null}}
+ function ccs(v){try{localStorage.setItem('smr-cc',v)}catch(e){}cc.hidden=true}
+ if(!ccv())cc.hidden=false;$('#cc-n').addEventListener('click',function(){ccs('necessary')});$('#cc-a').addEventListener('click',function(){ccs('all')});
+ $('#cookie-open').addEventListener('click',function(e){e.preventDefault();cc.hidden=false});
+ // English version
+ var EN={'Leistungen':'Services','Bauablauf':'Process','Weiße Wanne':'White tank','Referenzen':'References','Über uns':'About us','Kontakt':'Contact','Anfrage senden':'Send inquiry','Menü':'Menu','Zuverlässig. Kompetent. Termintreu.':'Reliable. Competent. On schedule.',
+ 'Hoch-, Tief- und Ingenieurbau aus Zeitz. Wir bauen für Industrie, Handel und Gewerbe in der Region Halle-Leipzig und überregional.':'Building, civil and structural engineering from Zeitz. We build for industry, retail and commerce in the Halle–Leipzig region and beyond.','Projekt anfragen':'Request a project','Leistungen ansehen':'View services',
+ 'Querschnitt einer Weißen Wanne. Tippen Sie auf Bauteile, um zu sehen, wie das System das Gebäude vor Grundwasser schützt.':'Cross-section of a white tank. Tap the components to see how the system protects the building from groundwater.',
+ 'Bodenplatte: wasserundurchlässiger Beton. Sie nimmt den Wasserdruck von unten auf, ohne dass Wasser durchdringt.':'Base slab: watertight concrete. It takes the water pressure from below without letting water through.','Außenwände: gleicher Beton, durchgehend bis zur Platte. So entsteht eine geschlossene Wanne um das Untergeschoss.':'External walls: the same concrete, continuous down to the slab. This forms a closed tank around the basement.','Fugenband: dichtet die Arbeitsfugen zwischen Platte und Wand. Hier kommt es auf saubere Ausführung an.':'Waterstop: seals the construction joints between slab and wall. Clean workmanship matters most here.','Gebäude: bleibt im Untergeschoss trocken, auch bei hohem Grundwasserstand.':'Building: the basement stays dry, even at high groundwater levels.',
+ '10 Jahre':'10 years','Garantie auf die Ausführung der Weißen Wanne':'Warranty on the execution of the white tank','Kernregion, auch überregional tätig':'Core region, also active nationwide','Leistungsbereiche aus einer Hand':'Service areas from a single source','Ausbildung':'Training','fester Bestandteil des Unternehmens':'integral part of the company',
+ 'Vom Rohbau bis zum Ausbau. Wählen Sie einen Bereich, um die Leistungen zu filtern.':'From shell construction to fit-out. Choose an area to filter the services.','Alle':'All','Rohbau':'Shell construction','Tiefbau':'Civil engineering','Abdichtung & Dämmung':'Waterproofing & insulation','Sanierung & Böden':'Renovation & floors','Ausbau':'Fit-out',
+ 'Beton- und Stahlbetonbau':'Concrete and reinforced concrete','Inklusive Industrieböden':'Including industrial floors','Mauerarbeiten':'Masonry','Auch Industriesichtmauerwerk':'Also industrial facing brickwork','Putz- und Estricharbeiten':'Plastering and screed','Für Neubau und Bestand':'For new builds and existing buildings','Erd- und Abbrucharbeiten':'Earthworks and demolition','Dazu Pflasterarbeiten':'Plus paving','Entwässerungskanalarbeiten':'Drainage sewer works','Einbau von Kläranlagen, Zisternen und Abscheidern':'Installation of treatment plants, cisterns and separators','Abdichtungsarbeiten':'Waterproofing','Dazu zählt die Weiße Wanne':'Including the white tank','Wärmedämmverbundsysteme':'External thermal insulation systems','Fassadendämmung aus einer Hand':'Facade insulation from a single source','Betonsanierung':'Concrete repair','Instandsetzung beschädigter Bauteile':'Repair of damaged components','Fußbodenreparaturen':'Floor repairs','Mit Epoxidharzmörteln':'With epoxy resin mortars','Bodenbeschichtungen':'Floor coatings','Epoxidharz und Polyurethanharz':'Epoxy and polyurethane resin','Diverse Ausbaugewerke':'Various fit-out trades','Trockenbau, Fliesen, Bodenbeläge, Tapezier- und Malerarbeiten':'Drywall, tiling, flooring, wallpapering and painting',
+ 'Vom Aushub zur Übergabe':'From excavation to handover','Scrollen Sie weiter und sehen Sie, wie ein Gebäude Schritt für Schritt entsteht.':'Keep scrolling to see how a building takes shape step by step.','Erd- und Abbrucharbeiten ':'','Baugrube, Abbruch, Kanal und Entwässerung.':'Excavation, demolition, sewers and drainage.','Gründung und Weiße Wanne':'Foundation and white tank','Bodenplatte und Wände aus wasserundurchlässigem Beton.':'Base slab and walls in watertight concrete.','Beton, Stahlbeton und Mauerwerk.':'Concrete, reinforced concrete and masonry.','Gebäudehülle':'Building envelope','Putz, Abdichtung und Wärmedämmverbundsystem.':'Plaster, waterproofing and thermal insulation system.','Estrich, Trockenbau, Fliesen, Böden und Malerarbeiten.':'Screed, drywall, tiling, floors and painting.','Übergabe':'Handover','Qualitätsprüfung und termingerechte Übergabe.':'Quality inspection and on-time handover.',
+ 'Jahre Garantie':'years warranty','Eine unserer Spezialitäten. Überall dort, wo Grundwasser Probleme macht, schützt sie das Gebäude von unten und von der Seite.':'One of our specialities. Wherever groundwater is a problem, it protects the building from below and from the sides.','Wasserundurchlässiger Beton statt zusätzlicher Dichtungsbahnen':'Watertight concrete instead of additional sealing membranes','Für schwierige Grundwasserverhältnisse':'For difficult groundwater conditions','Zehn Jahre Garantie auf die Ausführung':'Ten-year warranty on the execution','Weiße Wanne anfragen':'Enquire about the white tank',
+ 'Wie viel Druck steht auf der Bodenplatte?':'How much pressure acts on the base slab?','Stellen Sie ein, wie tief die Unterkante Ihres Gebäudes unter dem Grundwasserspiegel liegt.':'Set how far below the groundwater level the underside of your building lies.','Tiefe unter Grundwasserspiegel:':'Depth below groundwater level:','kPa Wasserdruck':'kPa water pressure','Tonnen pro m² Auftrieb':'tonnes per m² uplift','Richtwert für ruhendes Wasser (1 m Wassersäule ≈ 9,81 kPa). Ersetzt keine statische Berechnung.':'Guide value for still water (1 m of water column ≈ 9.81 kPa). Does not replace structural calculations.',
+ 'Ausgewählte Projekte. Ein Klick öffnet die Details.':'Selected projects. Click to open the details.','Industriebau':'Industrial construction','Handelsbau':'Retail construction','Gewerbebau':'Commercial construction','Projektbeschreibung, Leistungen und Bauzeit folgen nach Abstimmung mit dem Kunden.':'Project description, services and construction time to follow after agreement with the client.','Platzhalterbild':'Placeholder image',
+ 'Die SMR Bau GmbH Zeitz ist ein mittelständisches Unternehmen im südlichen Sachsen-Anhalt. Im Hoch-, Tief- und Ingenieurbau arbeiten wir in der Region Halle-Leipzig und überregional.':'SMR Bau GmbH Zeitz is a mid-sized company in southern Saxony-Anhalt. In building, civil and structural engineering we work in the Halle–Leipzig region and beyond.','Unser Schwerpunkt liegt im Hoch- und Industriebau. Qualifiziertes Fachpersonal mit langjähriger Erfahrung sorgt für intelligente Lösungen und sichere Qualität in der Ausführung.':'Our focus is on building and industrial construction. Qualified, experienced staff ensure intelligent solutions and reliable quality of execution.','Wir bilden aus':'We train apprentices','Wir geben unser Wissen an junge Leute weiter. Die Lehrlingsausbildung ist fester Bestandteil unseres Unternehmens.':'We pass our knowledge on to young people. Apprenticeship training is an integral part of our company.',
+ 'Wo wir sind':'Where we are','Wir bauen in der Region Halle–Leipzig und überregional. Wählen Sie eine Stadt, um die Entfernung ab Zeitz zu sehen.':'We build in the Halle–Leipzig region and beyond. Choose a city to see the distance from Zeitz.','Entfernungen als Luftlinie gerundet.':'Distances are rounded straight-line values.',
+ 'Beschreiben Sie kurz Ihr Vorhaben. Unsere Mitarbeiter melden sich bei Ihnen.':'Briefly describe your project. Our team will get back to you.','Telefon':'Phone','E-Mail':'Email','Adresse':'Address','Ihr Vorhaben':'Your project','Objektart':'Property type','Industrie- und Gewerbebau':'Industrial and commercial','Handel':'Retail','Öffentlicher Bau':'Public construction','Wohnungsbau':'Residential','Bestand und Sanierung':'Existing buildings and renovation','Sanierung und Boden':'Renovation and floors','Gewünschter Baubeginn':'Desired start','Sofort':'Immediately','In 1 bis 3 Monaten':'In 1 to 3 months','In 3 bis 6 Monaten':'In 3 to 6 months','Später oder offen':'Later or open','Ort der Baustelle':'Site location','Unterlagen':'Documents','Zeichnungen und Leistungsverzeichnis hier ablegen':'Drop drawings and bill of quantities here','oder':'or','Dateien auswählen':'choose files','PDF, GAEB (x83, x84), Excel, DWG, DXF, ZIP. Bis 25 MB pro Datei, maximal 10 Dateien.':'PDF, GAEB (x83, x84), Excel, DWG, DXF, ZIP. Up to 25 MB per file, maximum 10 files.','Firma':'Company','Telefon oder E-Mail':'Phone or email','Nachricht':'Message','Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden. Mehr in der':'I agree that my details are processed to handle this inquiry. More in the','Datenschutzerklärung':'privacy policy','Einwilligung':'consent','Anfrage gesendet':'Inquiry sent','Danke. Wir melden uns bei Ihnen. (Prototyp: es wurde nichts verschickt.)':'Thank you. We will get back to you. (Prototype: nothing was sent.)',
+ 'Anrufen':'Call','Anfrage':'Inquiry','Diese Seite nutzt nur technisch notwendige Speicherung. Externe Dienste wie Karten oder Statistik laden wir erst mit Ihrer Zustimmung.':'This site only uses technically necessary storage. External services such as maps or statistics are loaded only with your consent.','Nur notwendige':'Necessary only','Alle akzeptieren':'Accept all','Cookie-Einstellungen':'Cookie settings','Impressum':'Legal notice','Datenschutz':'Privacy','Schließen':'Close','Entfernen':'Remove'};
+ function tr(s){return lang==='en'&&EN[s]||s}
+ var orig=new WeakMap();
+ function setLang(l){lang=l;document.documentElement.lang=l;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var t=n.parentNode.nodeName;return(t==='SCRIPT'||t==='STYLE'||t==='TEMPLATE')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),ns=[],n;while(n=w.nextNode())ns.push(n);
+  ns.forEach(function(n){var t=n.nodeValue.trim();if(!t)return;
+   if(l==='en'){if(EN[t]){if(!orig.has(n))orig.set(n,n.nodeValue);n.nodeValue=n.nodeValue.replace(t,EN[t])}}
+   else if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}});
+  $('#lang').textContent=l==='en'?'DE':'EN';frender()}
+ $('#lang').addEventListener('click',function(){setLang(lang==='de'?'en':'de')});
+ // active nav link
+ try{
+  var links=$$('#menu a'),secs=links.map(function(a){return $(a.getAttribute('href'))});
+  new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'}).observe&&secs.forEach(function(s,i){if(!s)return;new IntersectionObserver(function(es){if(es[0].isIntersecting)links.forEach(function(a,j){a.classList.toggle('on',i===j)})},{rootMargin:'-40% 0px -55% 0px'}).observe(s)});
+ }catch(e){}
+})();
+</script>
+</body>
+</html>
